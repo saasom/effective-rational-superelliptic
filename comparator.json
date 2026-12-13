@@ -1,0 +1,6 @@
+{
+  "challenge_module": "SuperellipticChallenge",
+  "solution_module": "SuperellipticSolution",
+  "theorem_names": ["EffectiveSuperelliptic.effective_rational_superelliptic"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

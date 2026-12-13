@@ -1,0 +1,110 @@
+version: "v0.4"
+result_origin: original
+
+project:
+  name: "Effective heights of rational points on superelliptic curves"
+  description: >-
+    Let f be a separable polynomial over ℚ of degree m. Suppose N ≥ 2 and
+    a is a natural number with D = aN equal to m or m + 1 and a(N − 1) ≥ 3.
+    For q = x/y in lowest terms with y positive write h(q) = log max(|x|,y).
+    Set U = ∑ᵢ h(fᵢ) over the nonzero coefficients and B = 1 + U + log(m + 1).
+    Every affine rational solution of sᴺ = f(t) satisfies the strict bound
+    h(t) < 2(B + 2U + D B R(D,2)), where R is the explicit granvilleCutoff
+    defined in SuperellipticChallenge.lean. For fixed degree and exponent,
+    the bound is linear in the sum of coefficient heights plus one.
+    The argument includes rational roots and allows arbitrary denominators
+    in both coordinates and in f. In particular it applies to separable
+    quintics and sextics with N = 2.
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Effective heights of rational points on superelliptic curves"
+    type: original-proof
+    relationship: other
+    note: >-
+      This development derives the displayed quantitative bound from a proved
+      radical inequality by controlling the reduced numerator of the scaled
+      ordinate. Originality refers to this formulation and proof, with no
+      priority claim about effective bounds in the literature.
+  - title: "Vojta's conjecture and strong Bombieri–Lang"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+    location: "11 December 2026"
+    note: >-
+      [V] The integer probe obstruction enters through the imported
+      Granville proof and its Lean dependencies.
+  - title: "The abc conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    location: "11 December 2026"
+    note: >-
+      [W] The imported proof draws on Witt-ring methods. The present
+      reduction assumes no abc conjecture.
+  - title: "ABC allows us to count squarefrees"
+    authors: ["Andrew Granville"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1155/S1073792898000592"
+    location: "International Mathematics Research Notices, Vol. 1998, Issue 19 (1998), pp. 991–1009"
+  - title: "Rational approximations to algebraic numbers"
+    authors: ["Klaus Friedrich Roth"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1112/S0025579300000644"
+    location: "Mathematika, Vol. 2, Issue 1 (1955), pp. 1–20"
+
+related_formalizations:
+  - id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    relationship: builds-on
+    note: >-
+      We apply Descent.granville_additive to Descent.strong, the same
+      specialization as effective_granville_additive in GranvilleRidout.
+      We reuse its explicit height multiplier.
+  - id: "https://alpo.ge/statements_only.tar.gz"
+    relationship: other
+    note: >-
+      Alpöge's EffectiveMordellSharp.lean motivates the degree condition.
+      This formalization covers rational points over ℚ with its own
+      explicit multiplier. The number-field statement and the smaller
+      constants in that file are outside the claim.
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11G30", "11D41", "11D75"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT-6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel and con-ron"
+  notes: >-
+    Under Sigurd Høystad's direction, Gemini Neon and GPT-6.3 Astra (via ChatGPT and OpenAI Codex)
+    contributed to mathematical exploration, proof development, documentation
+    and local verification.
+
+status:
+  scope: >-
+    One theorem bounds the abscissa of every affine rational point under
+    the stated hypotheses. The proof uses noncomputable real functions.
+    The separate challenge fixture contains one comparison placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "EffectiveSuperelliptic.effective_rational_superelliptic"
+      file: "SuperellipticSolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Local agent review of statement alignment, proof, dependencies and metadata.
+    No peer review or comprehensive literature search is claimed.
